@@ -277,7 +277,7 @@ config.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1500 }
 
 config.keys = {
   -- Splits
-  { key = '|', mods = 'LEADER|SHIFT', action = act.SplitHorizontal { domain = 'CurrentPaneDomain' } },
+  { key = '\\', mods = 'LEADER', action = act.SplitHorizontal { domain = 'CurrentPaneDomain' } },
   { key = '-', mods = 'LEADER', action = act.SplitVertical { domain = 'CurrentPaneDomain' } },
 
   -- Pane navigation (leader + hjkl)
@@ -304,10 +304,10 @@ config.keys = {
   } },
 
   -- Tabs
-  { key = 'c', mods = 'LEADER', action = act.SpawnTab 'CurrentPaneDomain' },
+  { key = 't', mods = 'LEADER', action = act.SpawnTab 'CurrentPaneDomain' },
   { key = 'n', mods = 'LEADER', action = act.ActivateTabRelative(1) },
   { key = 'p', mods = 'LEADER', action = act.ActivateTabRelative(-1) },
-  { key = '&', mods = 'LEADER|SHIFT', action = act.CloseCurrentTab { confirm = true } },
+  { key = 'q', mods = 'LEADER', action = act.CloseCurrentTab { confirm = true } },
   { key = ',', mods = 'LEADER', action = act.PromptInputLine {
       description = 'Rename tab:',
       action = wezterm.action_callback(function(win, _pane, line)
