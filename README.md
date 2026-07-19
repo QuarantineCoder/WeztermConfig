@@ -49,7 +49,15 @@ In the tables below, `Leader x` means "press `Ctrl+a`, then `x`."
 | `Leader z` | Toggle zoom (fullscreen the active pane) |
 | `Leader x` | Close the active pane (asks to confirm) |
 | `Leader s` | Pick a pane and swap it with the active one |
+| `Leader d` | Pop the active pane out into its own window |
 | `Leader Ctrl+r` | Enter **sticky resize mode** (see below) |
+
+Wezterm has no drag-to-detach gesture on the tab bar (dragging a tab only
+reorders it). `Leader d` is the substitute: it moves the **active pane** into a
+new window. If the tab holds a single pane, that detaches the tab. If the tab is
+split, only the focused pane leaves and the others stay put. There's no way to
+merge a window back in as a tab, so for a temporary "make this bigger" use
+`Leader z` instead.
 
 #### Sticky resize mode
 
