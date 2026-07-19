@@ -297,10 +297,14 @@ config.keys = {
   { key = 'x', mods = 'LEADER', action = act.CloseCurrentPane { confirm = true } },
   { key = 's', mods = 'LEADER', action = act.PaneSelect { mode = 'SwapWithActive' } },
 
-  -- Pop the active pane out into its own window (no way back short of closing it)
+  -- Pop the active pane out into its own window (no way back short of closing it).
+  -- Does nothing when it's the last pane, since that would leave an empty window.
   { key = 'd', mods = 'LEADER', action = wezterm.action_callback(function(_win, pane)
       pane:move_to_new_window()
   end) },
+
+  -- Brand-new window with a fresh shell. Creates; moves nothing (contrast: 'd').
+  { key = 'o', mods = 'LEADER', action = act.SpawnWindow },
 
   -- Sticky resize mode: leader then Ctrl+r, then tap arrows/hjkl as many
   -- times as you like. Escape / Enter / q leaves the mode.
