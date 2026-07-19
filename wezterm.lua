@@ -297,6 +297,11 @@ config.keys = {
   { key = 'x', mods = 'LEADER', action = act.CloseCurrentPane { confirm = true } },
   { key = 's', mods = 'LEADER', action = act.PaneSelect { mode = 'SwapWithActive' } },
 
+  -- Pop the active pane out into its own window (no way back short of closing it)
+  { key = 'd', mods = 'LEADER', action = wezterm.action_callback(function(_win, pane)
+      pane:move_to_new_window()
+  end) },
+
   -- Sticky resize mode: leader then Ctrl+r, then tap arrows/hjkl as many
   -- times as you like. Escape / Enter / q leaves the mode.
   { key = 'r', mods = 'LEADER|CTRL', action = act.ActivateKeyTable {
