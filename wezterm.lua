@@ -4,6 +4,15 @@ local act = wezterm.action
 local config = wezterm.config_builder()
 
 --------------------------------------------------------------------------------
+-- Shell
+--------------------------------------------------------------------------------
+-- Windows: use PowerShell 7 instead of the cmd.exe fallback. Left unset on
+-- Linux/macOS so this config keeps using the normal shell there.
+if wezterm.target_triple:find('windows') then
+  config.default_prog = { 'pwsh.exe', '-NoLogo' }
+end
+
+--------------------------------------------------------------------------------
 -- Theme / palette
 --------------------------------------------------------------------------------
 local SCHEME = 'Catppuccin Mocha'
